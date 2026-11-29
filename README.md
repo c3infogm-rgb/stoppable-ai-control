@@ -1,5 +1,14 @@
 # stoppable-ai-control
 
+## 5-minute participation / 5分体感
+
+Run both the reference and known-gap models against the six public synthetic cases, then predict, export and replay one case in your own environment.
+
+既存6ケースを使って正常系・条件変更・既知の制御欠落を比較し、結果をローカルに持ち帰れます。
+
+→ [Control Condition Challenge / 参加手順](control-condition-test-cases/PARTICIPATE.md)
+
+
 ## 公開中: 制御条件ギャップチェック — テストケース集 v0.1
 
 このリポジトリで現在いちばん見てほしい公開物は、**AIエージェントや自動化の制御条件を、条件変更（Variant）で揺さぶって確かめる6つの公開テストケース**です。
