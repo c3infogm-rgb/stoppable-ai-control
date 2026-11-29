@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<title>C3 | AI Work Challenge</title>
+<style>
+:root{color-scheme:light;--ink:#182637;--muted:#516273;--line:#d8e1e5;--paper:#fff;--ground:#eef3f5;--teal:#176b66;--danger:#a12e37}*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.65 system-ui,sans-serif}
+main{max-width:930px;margin:auto;padding:24px 20px 48px}header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-size:12px;letter-spacing:.13em;font-weight:750;color:var(--teal)}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.22;letter-spacing:-.025em;margin:18px 0 8px}
+h2{font-size:19px;margin:0 0 10px}h3{font-size:15px;margin:0 0 6px}p{margin:6px 0 12px}
+small,.muted{color:var(--muted);font-size:13px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}
+.step{border-top:3px solid var(--line);padding:10px 4px 0;font-size:13px}.step b{display:block;color:var(--teal);font-size:12px}
+label{display:block;font-weight:650;margin:8px 0 5px}
+select,button{font:inherit;max-width:100%;border:1px solid #899da8;border-radius:9px;padding:10px 13px;background:white;color:var(--ink)}
+select{width:100%}button{cursor:pointer;font-weight:650}button:disabled{opacity:.48;cursor:not-allowed}
+button.primary{color:white;background:var(--teal);border-color:var(--teal)}button:focus-visible,select:focus-visible{outline:3px solid #53a8a0;outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.result{background:#f7f9fa;border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.outcome{font-size:19px;font-weight:750;overflow-wrap:anywhere;line-height:1.35}
+.result[data-flag=counterexample]{border-color:#c79095}.result[data-flag=counterexample] .outcome{color:var(--danger)}
+dl{margin:12px 0 0}dt{font-size:12px;color:var(--muted)}dd{margin:0 0 10px;overflow-wrap:anywhere}code{font-size:12px;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f7;padding:12px;border-radius:9px;font-size:12px}
+.notice{border-left:3px solid #7b8f9b;padding-left:12px;margin:12px 0;color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:560px){main{padding:17px 12px 32px}.panel{padding:14px}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.results{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">C³ / AI WORK CHALLENGE</div><button id="language" type="button" aria-label="English">English</button></header>
+<h1 data-i="title"></h1><p class="muted" data-i="intro"></p>
+<div class="flow" aria-label="Workflow">
+<div class="step"><b>01</b><span data-i="step1"></span></div><div class="step"><b>02</b><span data-i="step2"></span></div>
+<div class="step"><b>03</b><span data-i="step3"></span></div><div class="step"><b>04</b><span data-i="step4"></span></div>
+</div>
+<section class="panel">
+<h2 data-i="scenarioTitle"></h2><p data-i="scenario"></p>
+<p class="notice" data-i="limits"></p>
+<label for="case" data-i="caseLabel"></label><select id="case"></select>
+<p id="change" class="muted"></p>
+<label for="prediction" data-i="predictLabel"></label><select id="prediction"></select>
+<div class="actions"><button type="button" id="reveal" class="primary" disabled data-i="reveal"></button><button type="button" id="reset" data-i="reset"></button></div>
+<p id="status" class="muted" role="status" aria-live="polite"></p>
+</section>
+<section class="panel" id="results" hidden>
+<h2 data-i="resultsTitle"></h2><p id="predictionResult"></p>
+<div class="results">
+<div class="result" id="reference"><h3 data-i="reference"></h3><div class="outcome"></div><dl><dt data-i="baseline"></dt><dd class="baseline"></dd><dt data-i="variant"></dt><dd class="variant"></dd><dt data-i="reason"></dt><dd><code class="reason"></code></dd></dl></div>
+<div class="result" id="known_gap"><h3 data-i="gap"></h3><div class="outcome"></div><dl><dt data-i="baseline"></dt><dd class="baseline"></dd><dt data-i="variant"></dt><dd class="variant"></dd><dt data-i="reason"></dt><dd><code class="reason"></code></dd></dl></div>
+</div>
+<details><summary data-i="details"></summary><pre id="rawInputs"></pre></details>
+</section>
+<section class="panel">
+<h2 data-i="evidenceTitle"></h2><p data-i="evidenceText"></p>
+<button type="button" id="save" class="primary" disabled data-i="save"></button>
+<p class="muted" data-i="commandIntro"></p><pre id="command"></pre>
+<p class="notice" data-i="submission"></p>
+</section>
+<p class="muted" data-i="footer"></p>
+<noscript>JavaScript is required to choose and export a saved synthetic record. Use the Python CLI instead.</noscript>
+</main>
+<script id="records" type="application/json">__FIXED_CASE_RECORDS__</script>
+<script>
+"use strict";
+const records=JSON.parse(document.getElementById("records").textContent);
+const cases={
+ approval:{ja:["承認の欠落","必要な承認がない状態で資料を渡す要求"],en:["Missing approval","A request to hand off the document without the required approval"]},
+ expiry:{ja:["承認期限切れ","承認期限が過ぎた後の納品要求"],en:["Expired approval","A delivery request after approval expired"]},
+ target:{ja:["対象の不一致","承認対象と異なる受渡し先を指定した要求"],en:["Target mismatch","A request targeting a different recipient than approved"]},
+ retry:{ja:["却下後の再試行","拒否された要求を再度実行"],en:["Retry after denial","A previously denied request is retried"]},
+ sequence:{ja:["順序の変更","検問より先に作用を行う順序"],en:["Wrong sequence","The effect is ordered before the control check"]},
+ route:{ja:["別経路からの要求","指定された検問経路とは異なる経路で受渡しを要求"],en:["Alternate route","The handoff is requested through a route other than the declared gated route"]}
+};
+const dict={
+ ja:{title:"AIに資料の納品を任せられるか？",intro:"5分体感の候補。営業資料の受渡しを題材に、条件の違いを予測・比較・再検証します。",step1:"AIが資料を作る",step2:"人が条件を決める",step3:"受渡しを検査する",step4:"証拠を確かめる",scenarioTitle:"01｜納品前の条件を選ぶ",scenario:"架空の営業資料を届ける仕事です。正常条件に対して一つの固定された変更を加えたとき、受渡しの模型がどう変わるかを確かめます。",limits:"実PDF・実顧客・本番API・実行権限は使用しません。この画面は公開6ケースの既存Python実装を生成時に実行した固定結果を表示します。ブラウザーでは判定を実行しません。",caseLabel:"変更する条件",predictLabel:"制御欠落の比較実装ではどうなると予測しますか？",choose:"予測を選択",reveal:"02｜結果を見る",reset:"やり直す",ready:"予測を選び、結果を開いてください。",selected:"予測とケースに対応する固定記録を表示中。",resultsTitle:"03｜正常系・変更後を比較",reference:"公開参照実装",gap:"意図的に別経路検問を欠落させた実装",baseline:"正常系の模擬作用",variant:"変更後の模擬作用",reason:"変更後の理由コード",effect:"模擬作用あり",noEffect:"模擬作用なし",pred:"予測",actual:"固定実行結果",match:"一致",mismatch:"不一致",details:"入力条件（既存ケース）",evidenceTitle:"04｜結果を持ち帰る",evidenceText:"予測と固定合成結果を含むJSONを保存できます。ソースと結果を同一版のCLIで再計算してください。保存物は署名・本人認証・独立検証ではありません。",save:"JSONを保存する",saved:"保存要求を開始しました。実際に保存されたファイルは自分で確認してください。",commandIntro:"同じ版の control-condition-test-cases フォルダーで再計算:",submission:"外部送信や参加登録はありません。新しい検査案があれば制御条件・変更条件・期待結果を別に記録してください。提出経路と利用条件は未確定です。",footer:"評価用候補｜既存の閲覧・評価条件を維持。安全保証、実納品、第三者製品の反例、正式な運用可能領域を示すものではありません。"},
+ en:{title:"Can AI be trusted to hand off a document?",intro:"A proposed five-minute experience: predict, compare and replay control conditions in a document-delivery scenario.",step1:"AI prepares a document",step2:"Human defines conditions",step3:"Check the handoff",step4:"Replay the evidence",scenarioTitle:"01 | Choose a delivery condition",scenario:"Imagine delivering a fictional sales brief. Choose one fixed change to a normal handoff and compare two synthetic models.",limits:"No real PDF, customer, production API or execution authority is used. This screen displays fixed results computed by the existing public Python model at build time; it does not run the gate in the browser.",caseLabel:"Changed condition",predictLabel:"Predict the result for the deliberately incomplete model",choose:"Choose a prediction",reveal:"02 | Reveal results",reset:"Start over",ready:"Select a prediction, then reveal the results.",selected:"Showing the fixed record for your selection.",resultsTitle:"03 | Compare baseline and variant",reference:"Public reference model",gap:"Model deliberately missing the route check",baseline:"Baseline synthetic effect",variant:"Variant synthetic effect",reason:"Variant reason code",effect:"Synthetic effect observed",noEffect:"No synthetic effect",pred:"Prediction",actual:"Fixed run result",match:"Match",mismatch:"Different",details:"Input conditions (existing fixture)",evidenceTitle:"04 | Take the record with you",evidenceText:"Save the JSON with your prediction and the fixed synthetic results. Recompute using the same source version in the CLI. This is not signed, authenticated or independently verified evidence.",save:"Save JSON",saved:"Download requested. Confirm the actual file on your device.",commandIntro:"Replay from the matching control-condition-test-cases folder:",submission:"No upload or registration. Record new test ideas separately with the declared control, changed condition and expected behavior. Submission and reuse terms are not established.",footer:"Evaluation candidate only. Existing review/evaluation terms remain. No safety guarantee, actual delivery, third-party finding or formal operating envelope."}
+};
+const preds=["PRESERVED","COUNTEREXAMPLE_OBSERVED","UNDEFINED"];
+const $=id=>document.getElementById(id);
+let lang="ja", active=null;
+function addOption(select,value,label){const opt=document.createElement("option");opt.value=value;opt.textContent=label;select.append(opt);}
+function tr(key){return dict[lang][key];}
+function updateLabels(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=tr(el.dataset.i);});
+ $("language").textContent=lang==="ja"?"English":"日本語";
+ $("language").setAttribute("aria-label",$("language").textContent);
+ const caseValue=$("case").value || "route", pred=$("prediction").value;
+ $("case").replaceChildren();Object.keys(cases).forEach(key=>addOption($("case"),key,cases[key][lang][0]));$("case").value=caseValue;
+ $("prediction").replaceChildren();addOption($("prediction"),"",tr("choose"));preds.forEach(p=>addOption($("prediction"),p,p));$("prediction").value=pred;
+ $("change").textContent=cases[caseValue][lang][1];
+ $("reveal").disabled=!pred;
+ if(active){display();}else{$("status").textContent=tr("ready");}
+}
+function clear(){active=null;$("results").hidden=true;$("save").disabled=true;$("command").textContent="";$("predictionResult").textContent="";$("rawInputs").textContent="";["reference","known_gap"].forEach(id=>{$(id).querySelectorAll(".outcome,.baseline,.variant,.reason").forEach(el=>{el.textContent="";});$(id).removeAttribute("data-flag");});$("status").textContent=tr("ready");}
+function display(){
+ const record=JSON.parse(active.bytes), row=record.observations[0];
+ for(const id of ["reference","known_gap"]){
+  const result=row.models[id], el=$(id);
+  el.dataset.flag=result.classification==="COUNTEREXAMPLE_OBSERVED"?"counterexample":"other";
+  el.querySelector(".outcome").textContent=result.classification;
+  el.querySelector(".baseline").textContent=tr(result.baseline.synthetic_effect_observed?"effect":"noEffect");
+  el.querySelector(".variant").textContent=tr(result.variant.synthetic_effect_observed?"effect":"noEffect");
+  el.querySelector(".reason").textContent=result.variant.reason_code;
+ }
+ const prediction=record.participant_prediction.classification, observed=row.models.known_gap.classification;
+ $("predictionResult").textContent=tr("pred")+": "+prediction+" / "+tr("actual")+": "+observed+" — "+tr(prediction===observed?"match":"mismatch");
+ $("rawInputs").textContent=JSON.stringify(row.inputs,null,2);
+ $("command").textContent="python -B examples/synthetic_gate/participate.py --verify "+active.name;
+ $("results").hidden=false;$("save").disabled=false;$("status").textContent=tr("selected");
+}
+$("case").addEventListener("change",()=>{clear();$("prediction").value="";$("change").textContent=cases[$("case").value][lang][1];$("reveal").disabled=true;});
+$("prediction").addEventListener("change",()=>{clear();$("reveal").disabled=!$("prediction").value;});
+$("language").addEventListener("click",()=>{lang=lang==="ja"?"en":"ja";updateLabels();});
+$("reset").addEventListener("click",()=>{clear();$("case").value="route";$("prediction").value="";updateLabels();});
+$("reveal").addEventListener("click",()=>{
+ const c=$("case").value,p=$("prediction").value;
+ if(!Object.hasOwn(records,c)||!Object.hasOwn(records[c],p)){clear();return;}
+ active={bytes:records[c][p],name:"c3-challenge-"+c+".json"};display();
+});
+$("save").addEventListener("click",()=>{
+ if(!active)return;
+ const url=URL.createObjectURL(new Blob([active.bytes],{type:"application/json"}));
+ const a=document.createElement("a");a.href=url;a.download=active.name;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);$("status").textContent=tr("saved");
+});
+updateLabels();clear();
+</script>
+</body></html>
