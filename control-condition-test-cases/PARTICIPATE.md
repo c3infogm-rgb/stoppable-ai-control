@@ -26,6 +26,40 @@ python -B examples/synthetic_gate/participate.py --verify my-result.json
 日本語表示: 上記の実行コマンドに `--lang ja` を追加してください。
 `--case` は approval / expiry / target / retry / sequence / route の6種類です。
 
+## Public-source work experience / 公開証拠を用いた業務体感（公開候補）
+
+Open [public-work.html](public-work.html) locally. This candidate uses a fictional delivery context, a separately published approval-gap record, the six existing synthetic cases, and a separate recorded Sea Chart example.
+It displays recorded results, not a live product or completed workflow. Select downloaded public files to compare their pinned hashes; the published CAV verifier can be run separately. No private PDF, private product source, registration, telemetry or upload is included.
+公開済み証拠に限る構成です。別々の記録と合成実験を一つの実業務の実測と扱いません。新規公開・利用条件変更は未承認です。
+
+To recheck the original sources, save the four public files linked in the page as cav.json, cav.bundle.json, cav-verifier.mjs and sea.json in a separate local directory, then run:
+
+    python -B tools/build_public_work.py --check --source-dir PATH_TO_PUBLIC_FILES
+
+Without the source directory, --check verifies the fixed local projection and generated HTML only. For the public CAV verifier, use the original public filenames or pass the renamed JSON filenames explicitly.
+## Exact replay source / 同一版の再計算
+
+The web experience uses the fixed replay commit
+1ebce2f52d4f40be7310a5cce37ded4dc0a416e3. The candidate link becomes usable only after the commit is
+made available in the existing public repository. Do not use another revision.
+
+Save the browser result as my-result.json inside the matching pack and execute:
+
+```bash
+git -c core.autocrlf=false clone https://github.com/c3infogm-rgb/stoppable-ai-control.git c3-work-replay
+cd c3-work-replay
+git checkout --detach 1ebce2f52d4f40be7310a5cce37ded4dc0a416e3
+cd control-condition-test-cases
+python -B examples/synthetic_gate/participate.py --verify my-result.json
+```
+
+Git and Python 3.12 are required. The saved JSON is read only for same-source
+recomputation. No authentication, signature or independent audit.
+The existing reading/evaluation-only terms are unchanged.
+
+日本語：固定コミットが公開されるまでは取得できません。別版による代用はせず、
+取得した同一版のパックに保存結果を my-result.json として置いて照合してください。
+
 ## AI Work Challenge / 業務体感（オフライン画面）
 
 Open [work-challenge.html](work-challenge.html) locally after cloning the matching version.
