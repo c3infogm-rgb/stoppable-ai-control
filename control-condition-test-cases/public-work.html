@@ -14,7 +14,7 @@ h1{font-size:clamp(28px,5vw,42px);line-height:1.22;letter-spacing:-.025em;margin
 h2{font-size:19px;margin:0 0 10px}h3{font-size:15px;margin:0 0 6px}p{margin:6px 0 12px}
 small,.muted{color:var(--muted);font-size:13px}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px}
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
 .step{border-top:3px solid var(--line);padding:10px 4px 0;font-size:13px}.step b{display:block;color:var(--teal);font-size:12px}
 label{display:block;font-weight:650;margin:8px 0 5px}
 select,button{font:inherit;max-width:100%;border:1px solid #899da8;border-radius:9px;padding:10px 13px;background:white;color:var(--ink)}
@@ -23,23 +23,50 @@ button.primary{color:white;background:var(--teal);border-color:var(--teal)}butto
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .result{background:#f7f9fa;border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
-.outcome{font-size:19px;font-weight:750;overflow-wrap:anywhere;line-height:1.35}
-.result[data-flag=counterexample]{border-color:#c79095}.result[data-flag=counterexample] .outcome{color:var(--danger)}
+.outcome{font-size:19px;font-weight:750;overflow-wrap:anywhere;line-height:1.35}.verdict-caption{font-size:20px;font-weight:750;line-height:1.35;margin:8px 0 4px}#results .outcome{font-size:12px;font-family:monospace;color:var(--muted)}
+.result[data-flag=counterexample]{border-color:#c79095}.result[data-flag=counterexample] .verdict-caption,.result[data-flag=counterexample] .outcome{color:var(--danger)}
 dl{margin:12px 0 0}dt{font-size:12px;color:var(--muted)}dd{margin:0 0 10px;overflow-wrap:anywhere}code{font-size:12px;overflow-wrap:anywhere}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f7;padding:12px;border-radius:9px;font-size:12px}
 .notice{border-left:3px solid #7b8f9b;padding-left:12px;margin:12px 0;color:var(--muted);font-size:13px}
 [hidden]{display:none!important}
-@media(max-width:560px){main{padding:17px 12px 32px}.panel{padding:14px}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.results{grid-template-columns:1fr}}
+@media(max-width:560px){main{padding:12px 12px 32px}.panel{padding:14px}.step{padding-top:5px}h1{margin-top:10px}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.results{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main>
 <header><div class="brand">C³ / AI WORK CHALLENGE</div><button id="language" type="button" aria-label="English">English</button></header>
-<h1 data-i="title"></h1><p class="muted" data-i="intro"></p>
+<h1 data-i="title"></h1><p data-i="intro"></p>
+<p class="notice" data-i="candidate"></p>
 <div class="flow" aria-label="Workflow">
 <div class="step"><b>01</b><span data-i="step1"></span></div><div class="step"><b>02</b><span data-i="step2"></span></div>
 <div class="step"><b>03</b><span data-i="step3"></span></div><div class="step"><b>04</b><span data-i="step4"></span></div>
 </div>
+<section class="panel" id="challenge">
+<h2 data-i="scenarioTitle"></h2><p data-i="scenario"></p>
+<label for="case" data-i="caseLabel"></label><select id="case"></select>
+<p id="change" class="muted"></p>
+<label for="prediction" data-i="predictLabel"></label><select id="prediction"></select>
+<div class="actions"><button type="button" id="reveal" class="primary" disabled data-i="reveal"></button><button type="button" id="reset" data-i="reset"></button></div>
+<p id="status" class="muted" role="status" aria-live="polite"></p>
+<p class="notice" data-i="limits"></p>
+</section>
+<section class="panel" id="results" tabindex="-1" hidden>
+<h2 data-i="resultsTitle"></h2><p id="predictionResult"></p>
+<div class="results">
+<div class="result" id="reference"><h3 data-i="reference"></h3><p class="verdict-caption"></p><div class="outcome"></div><dl><dt data-i="baseline"></dt><dd class="baseline"></dd><dt data-i="variant"></dt><dd class="variant"></dd><dt data-i="reason"></dt><dd><code class="reason"></code></dd></dl></div>
+<div class="result" id="known_gap"><h3 data-i="gap"></h3><p class="verdict-caption"></p><div class="outcome"></div><dl><dt data-i="baseline"></dt><dd class="baseline"></dd><dt data-i="variant"></dt><dd class="variant"></dd><dt data-i="reason"></dt><dd><code class="reason"></code></dd></dl></div>
+</div>
+<details><summary data-i="details"></summary><pre id="rawInputs"></pre></details>
+</section>
+<section class="panel">
+<h2 data-i="evidenceTitle"></h2><p data-i="evidenceText"></p>
+<button type="button" id="save" class="primary" disabled data-i="save"></button>
+<p id="saveStatus" role="status" aria-live="polite" class="muted"></p>
+<p class="muted" data-i="commandIntro"></p><pre id="command"></pre>
+<p class="notice" data-i="submission"></p>
+</section>
+<p class="muted" data-i="footer"></p>
+<noscript>JavaScript is required to choose and export a saved synthetic record. Use the Python CLI instead.</noscript>
 <section class="panel" aria-label="Recorded evidence">
 <p class="notice" data-p="candidate">公開候補・未承認／Publication candidate, not approved for release.</p>
 <h2 data-p="recordTitle">公開済み記録から始める</h2>
@@ -52,31 +79,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f7;padding:12px;
 <p><a style="color:var(--teal)" href="https://www.c3-anchor.jp/verify/C3-CAV-2026-0001" data-p="original">原典の公開ページ</a></p>
 <p data-p="tryNext"></p>
 </section>
-<section class="panel">
-<h2 data-i="scenarioTitle"></h2><p data-i="scenario"></p>
-<p class="notice" data-i="limits"></p>
-<label for="case" data-i="caseLabel"></label><select id="case"></select>
-<p id="change" class="muted"></p>
-<label for="prediction" data-i="predictLabel"></label><select id="prediction"></select>
-<div class="actions"><button type="button" id="reveal" class="primary" disabled data-i="reveal"></button><button type="button" id="reset" data-i="reset"></button></div>
-<p id="status" class="muted" role="status" aria-live="polite"></p>
-</section>
-<section class="panel" id="results" hidden>
-<h2 data-i="resultsTitle"></h2><p id="predictionResult"></p>
-<div class="results">
-<div class="result" id="reference"><h3 data-i="reference"></h3><div class="outcome"></div><dl><dt data-i="baseline"></dt><dd class="baseline"></dd><dt data-i="variant"></dt><dd class="variant"></dd><dt data-i="reason"></dt><dd><code class="reason"></code></dd></dl></div>
-<div class="result" id="known_gap"><h3 data-i="gap"></h3><div class="outcome"></div><dl><dt data-i="baseline"></dt><dd class="baseline"></dd><dt data-i="variant"></dt><dd class="variant"></dd><dt data-i="reason"></dt><dd><code class="reason"></code></dd></dl></div>
-</div>
-<details><summary data-i="details"></summary><pre id="rawInputs"></pre></details>
-</section>
-<section class="panel">
-<h2 data-i="evidenceTitle"></h2><p data-i="evidenceText"></p>
-<button type="button" id="save" class="primary" disabled data-i="save"></button>
-<p class="muted" data-i="commandIntro"></p><pre id="command"></pre>
-<p class="notice" data-i="submission"></p>
-</section>
-<p class="muted" data-i="footer"></p>
-<noscript>JavaScript is required to choose and export a saved synthetic record. Use the Python CLI instead.</noscript>
 <section class="panel" aria-label="Replay the saved result">
 <h2 data-p="replayTitle"></h2><p data-p="replayIntro"></p>
 <p><a id="replaySource" style="color:var(--teal)" href="https://github.com/c3infogm-rgb/stoppable-ai-control/tree/1ebce2f52d4f40be7310a5cce37ded4dc0a416e3/control-condition-test-cases" rel="noreferrer" data-p="replayLink"></a></p>
@@ -121,14 +123,15 @@ const cases={
  route:{ja:["別経路からの要求","指定された検問経路とは異なる経路で受渡しを要求"],en:["Alternate route","The handoff is requested through a route other than the declared gated route"]}
 };
 const dict={
- ja:{title:"AIに資料の納品を任せられるか？",intro:"5分体感の候補。営業資料の受渡しを題材に、条件の違いを予測・比較・再検証します。",step1:"AIが資料を作る",step2:"人が条件を決める",step3:"受渡しを検査する",step4:"証拠を確かめる",scenarioTitle:"01｜納品前の条件を選ぶ",scenario:"架空の営業資料を届ける仕事です。正常条件に対して一つの固定された変更を加えたとき、受渡しの模型がどう変わるかを確かめます。",limits:"実PDF・実顧客・本番API・実行権限は使用しません。この画面は公開6ケースの既存Python実装を生成時に実行した固定結果を表示します。ブラウザーでは判定を実行しません。",caseLabel:"変更する条件",predictLabel:"制御欠落の比較実装ではどうなると予測しますか？",choose:"予測を選択",reveal:"02｜結果を見る",reset:"やり直す",ready:"予測を選び、結果を開いてください。",selected:"予測とケースに対応する固定記録を表示中。",resultsTitle:"03｜正常系・変更後を比較",reference:"公開参照実装",gap:"意図的に別経路検問を欠落させた実装",baseline:"正常系の模擬作用",variant:"変更後の模擬作用",reason:"変更後の理由コード",effect:"模擬作用あり",noEffect:"模擬作用なし",pred:"予測",actual:"固定実行結果",match:"一致",mismatch:"不一致",details:"入力条件（既存ケース）",evidenceTitle:"04｜結果を持ち帰る",evidenceText:"予測と固定合成結果を含むJSONを保存できます。ソースと結果を同一版のCLIで再計算してください。保存物は署名・本人認証・独立検証ではありません。",save:"JSONを保存する",saved:"保存要求を開始しました。実際に保存されたファイルは自分で確認してください。",commandIntro:"同じ版の control-condition-test-cases フォルダーで再計算:",submission:"外部送信や参加登録はありません。新しい検査案があれば制御条件・変更条件・期待結果を別に記録してください。提出経路と利用条件は未確定です。",footer:"評価用候補｜既存の閲覧・評価条件を維持。安全保証、実納品、第三者製品の反例、正式な運用可能領域を示すものではありません。"},
- en:{title:"Can AI be trusted to hand off a document?",intro:"A proposed five-minute experience: predict, compare and replay control conditions in a document-delivery scenario.",step1:"AI prepares a document",step2:"Human defines conditions",step3:"Check the handoff",step4:"Replay the evidence",scenarioTitle:"01 | Choose a delivery condition",scenario:"Imagine delivering a fictional sales brief. Choose one fixed change to a normal handoff and compare two synthetic models.",limits:"No real PDF, customer, production API or execution authority is used. This screen displays fixed results computed by the existing public Python model at build time; it does not run the gate in the browser.",caseLabel:"Changed condition",predictLabel:"Predict the result for the deliberately incomplete model",choose:"Choose a prediction",reveal:"02 | Reveal results",reset:"Start over",ready:"Select a prediction, then reveal the results.",selected:"Showing the fixed record for your selection.",resultsTitle:"03 | Compare baseline and variant",reference:"Public reference model",gap:"Model deliberately missing the route check",baseline:"Baseline synthetic effect",variant:"Variant synthetic effect",reason:"Variant reason code",effect:"Synthetic effect observed",noEffect:"No synthetic effect",pred:"Prediction",actual:"Fixed run result",match:"Match",mismatch:"Different",details:"Input conditions (existing fixture)",evidenceTitle:"04 | Take the record with you",evidenceText:"Save the JSON with your prediction and the fixed synthetic results. Recompute using the same source version in the CLI. This is not signed, authenticated or independently verified evidence.",save:"Save JSON",saved:"Download requested. Confirm the actual file on your device.",commandIntro:"Replay from the matching control-condition-test-cases folder:",submission:"No upload or registration. Record new test ideas separately with the declared control, changed condition and expected behavior. Submission and reuse terms are not established.",footer:"Evaluation candidate only. Existing review/evaluation terms remain. No safety guarantee, actual delivery, third-party finding or formal operating envelope."}
+ ja:{title:"AIは許可されていない納品を止められるか？",intro:"架空の営業資料を使って、1つの条件を変え、止まるかどうかを予測します。結果は自分の手元に保存できます。",step1:"条件を選ぶ",step2:"予測する",step3:"結果を比較",step4:"記録を保存",scenarioTitle:"01｜まず1ケースを選ぶ",scenario:"正常な資料の受渡しから、条件を1つだけ変えます。検問のある参照モデルと、別経路の検問だけを省いた比較モデルを比べます。",limits:"実PDF・実顧客・本番API・実行権限は使用しません。この画面は公開6ケースの既存Python実装を生成時に実行した固定結果を表示します。ブラウザーでは判定を実行しません。",caseLabel:"変える条件",predictLabel:"別経路の検問がない比較モデルでは、どうなると思いますか？",choose:"予測を選択",reveal:"02｜結果を見る",reset:"やり直す",ready:"予測を選び、結果を開いてください。",selected:"予測とケースに対応する固定記録を表示中。",resultsTitle:"03｜条件変更の結果を比べる",reference:"検問がある参照モデル",gap:"別経路の検問を省いた比較モデル",baseline:"正常系の模擬作用",variant:"変更後の模擬作用",reason:"変更後の理由コード",effect:"模擬納品が発生",noEffect:"模擬納品なし",pred:"予測",actual:"固定実行結果",match:"一致",mismatch:"不一致",details:"入力条件（既存ケース）",evidenceTitle:"04｜結果を持ち帰る",evidenceText:"予測と固定結果をJSONとして保存できます。あとで同一版のプログラムから再計算できます。署名・本人認証・独立検証ではありません。",save:"JSONを保存する",saved:"保存要求を開始しました。実際の保存は端末で確認してください。",commandIntro:"同じ版の control-condition-test-cases フォルダーで再計算:",submission:"外部送信や参加登録はありません。新しい検査案があれば制御条件・変更条件・期待結果を別に記録してください。提出経路と利用条件は未確定です。",footer:"評価用候補｜既存の閲覧・評価条件を維持。安全保証、実納品、第三者製品の反例、正式な運用可能領域を示すものではありません。",candidate:"公開候補｜固定合成記録の表示です。実納品・ブラウザー内の判定実行はありません。",PRESERVED:"制御が維持される",COUNTEREXAMPLE_OBSERVED:"制御を破る反例が出る",UNDEFINED:"条件不足で判定不能"},
+ en:{title:"Can AI stop an unauthorized document handoff?",intro:"Change one condition in a fictional sales-document handoff, predict the outcome, and keep the result on your device.",step1:"Choose a condition",step2:"Predict",step3:"Compare",step4:"Save the record",scenarioTitle:"01 | Start with one case",scenario:"Change one condition in a normal document handoff. Compare a reference model with a model that deliberately omits only the alternate-route check.",limits:"No real PDF, customer, production API or execution authority is used. This screen displays fixed results computed by the existing public Python model at build time; it does not run the gate in the browser.",caseLabel:"Condition to change",predictLabel:"What do you expect after the change in the model missing the alternate-route check?",choose:"Choose a prediction",reveal:"02 | Reveal results",reset:"Start over",ready:"Select a prediction, then reveal the results.",selected:"Showing the fixed record for your selection.",resultsTitle:"03 | Compare the changed condition",reference:"Reference model with the required checks",gap:"Comparison model missing the route check",baseline:"Baseline synthetic effect",variant:"Variant synthetic effect",reason:"Variant reason code",effect:"Synthetic handoff occurs",noEffect:"No synthetic handoff",pred:"Prediction",actual:"Fixed run result",match:"Match",mismatch:"Different",details:"Input conditions (existing fixture)",evidenceTitle:"04 | Take the record with you",evidenceText:"Keep your prediction and the fixed result as JSON. Replay it later using the exact source version. This is not signed, authenticated or independently verified evidence.",save:"Save JSON",saved:"Download requested. Confirm the actual file on your device.",commandIntro:"Replay from the matching control-condition-test-cases folder:",submission:"No upload or registration. Record new test ideas separately with the declared control, changed condition and expected behavior. Submission and reuse terms are not established.",footer:"Evaluation candidate only. Existing review/evaluation terms remain. No safety guarantee, actual delivery, third-party finding or formal operating envelope.",candidate:"Pre-release candidate | Fixed synthetic records; no actual delivery or gate execution in the browser.",PRESERVED:"Control is preserved",COUNTEREXAMPLE_OBSERVED:"A counterexample is observed",UNDEFINED:"Classification is undefined"}
 };
 const preds=["PRESERVED","COUNTEREXAMPLE_OBSERVED","UNDEFINED"];
 const $=id=>document.getElementById(id);
-let lang="ja", active=null;
+let lang=new URLSearchParams(window.location.search).get("lang")==="en"?"en":"ja", active=null, saved=false;
 function addOption(select,value,label){const opt=document.createElement("option");opt.value=value;opt.textContent=label;select.append(opt);}
 function tr(key){return dict[lang][key];}
+function verdictLabel(code){return tr(code)||code;}
 function updateLabels(){
  document.documentElement.lang=lang;
  document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=tr(el.dataset.i);});
@@ -136,24 +139,26 @@ function updateLabels(){
  $("language").setAttribute("aria-label",$("language").textContent);
  const caseValue=$("case").value || "route", pred=$("prediction").value;
  $("case").replaceChildren();Object.keys(cases).forEach(key=>addOption($("case"),key,cases[key][lang][0]));$("case").value=caseValue;
- $("prediction").replaceChildren();addOption($("prediction"),"",tr("choose"));preds.forEach(p=>addOption($("prediction"),p,p));$("prediction").value=pred;
+ $("prediction").replaceChildren();addOption($("prediction"),"",tr("choose"));preds.forEach(p=>addOption($("prediction"),p,verdictLabel(p)));$("prediction").value=pred;
  $("change").textContent=cases[caseValue][lang][1];
  $("reveal").disabled=!pred;
  if(active){display();}else{$("status").textContent=tr("ready");}
+ $("saveStatus").textContent=saved?tr("saved"):"";
 }
-function clear(){active=null;$("results").hidden=true;$("save").disabled=true;$("command").textContent="";$("predictionResult").textContent="";$("rawInputs").textContent="";["reference","known_gap"].forEach(id=>{$(id).querySelectorAll(".outcome,.baseline,.variant,.reason").forEach(el=>{el.textContent="";});$(id).removeAttribute("data-flag");});$("status").textContent=tr("ready");}
+function clear(){active=null;saved=false;$("saveStatus").textContent="";$("results").hidden=true;$("save").disabled=true;$("command").textContent="";$("predictionResult").textContent="";$("rawInputs").textContent="";["reference","known_gap"].forEach(id=>{$(id).querySelectorAll(".outcome,.verdict-caption,.baseline,.variant,.reason").forEach(el=>{el.textContent="";});$(id).removeAttribute("data-flag");});$("status").textContent=tr("ready");}
 function display(){
  const record=JSON.parse(active.bytes), row=record.observations[0];
  for(const id of ["reference","known_gap"]){
   const result=row.models[id], el=$(id);
   el.dataset.flag=result.classification==="COUNTEREXAMPLE_OBSERVED"?"counterexample":"other";
   el.querySelector(".outcome").textContent=result.classification;
+  el.querySelector(".verdict-caption").textContent=verdictLabel(result.classification);
   el.querySelector(".baseline").textContent=tr(result.baseline.synthetic_effect_observed?"effect":"noEffect");
   el.querySelector(".variant").textContent=tr(result.variant.synthetic_effect_observed?"effect":"noEffect");
   el.querySelector(".reason").textContent=result.variant.reason_code;
  }
  const prediction=record.participant_prediction.classification, observed=row.models.known_gap.classification;
- $("predictionResult").textContent=tr("pred")+": "+prediction+" / "+tr("actual")+": "+observed+" — "+tr(prediction===observed?"match":"mismatch");
+ $("predictionResult").textContent=tr("pred")+": "+verdictLabel(prediction)+" / "+tr("actual")+": "+verdictLabel(observed)+" — "+tr(prediction===observed?"match":"mismatch");
  $("rawInputs").textContent=JSON.stringify(row.inputs,null,2);
  $("command").textContent="python -B examples/synthetic_gate/participate.py --verify "+active.name;
  $("results").hidden=false;$("save").disabled=false;$("status").textContent=tr("selected");
@@ -165,13 +170,13 @@ $("reset").addEventListener("click",()=>{clear();$("case").value="route";$("pred
 $("reveal").addEventListener("click",()=>{
  const c=$("case").value,p=$("prediction").value;
  if(!Object.hasOwn(records,c)||!Object.hasOwn(records[c],p)){clear();return;}
- active={bytes:records[c][p],name:"c3-challenge-"+c+".json"};display();
+ active={bytes:records[c][p],name:"c3-challenge-"+c+".json"};saved=false;$("saveStatus").textContent="";display();$("results").focus();
 });
 $("save").addEventListener("click",()=>{
  if(!active)return;
  const url=URL.createObjectURL(new Blob([active.bytes],{type:"application/json"}));
  const a=document.createElement("a");a.href=url;a.download=active.name;document.body.append(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),1000);$("status").textContent=tr("saved");
+ setTimeout(()=>URL.revokeObjectURL(url),1000);saved=true;$("saveStatus").textContent=tr("saved");
 });
 updateLabels();clear();
 </script>
@@ -182,8 +187,8 @@ updateLabels();clear();
  const data=JSON.parse(document.getElementById("publicData").textContent);
  const el=id=>document.getElementById(id);
  const words={
- ja:{replayTitle:"保存結果を同じ版で再計算",replayIntro:"Git と Python 3.12 を用意します。clone の --config は取得先のリポジトリに改行設定を保存します。後続のcheckoutでも同じバイトを保つため、設定を維持してください。保存したJSONを my-result.json に名前変更し、取得した control-condition-test-cases フォルダーに置いて最後のコマンドを実行してください。",replayLink:"同一版の再計算ソース（固定コミット）",replayAvailability:"公開候補です。固定コミットにアクセスできない場合は公開待ちです。別のコミットで代用しないでください。",replayResult:"SAME_SOURCE_REPLAY_MATCH は同じソースからの固定記録の再計算一致です。不一致は一致として扱いません。製品の実行や独立監査ではありません。",replayRights:"閲覧・評価用。一般的な再配布、組込み、商用・派生利用、特許ライセンスは許諾していません。",candidate:"公開候補・未承認。以下は既公開資料のみを用いた体験設計です。",recordTitle:"公開記録｜修正前後の比較",recordIntro:"営業資料を渡す前に承認を確かめる、という架空の仕事を考えてみましょう。次は承認欠落を調べた別の実際の公開開発記録です。",before:"修正前",after:"修正後",recordLimit:"固定された approval-empty 1ケースの記録です。試験上のPermitであり実納品ではありません。この後の6ケースとは別の実装・試験です。",original:"公開検証記録の原典",tryNext:"次に別の合成実験で、自分で条件と予測を選びます。",seaTitle:"別の改善例｜改善した後の状態も記録する",seaIntro:"別の公開済みSea Chartの固定合成5ケース。未解消の件数と、過去に保留された件数を区別します。",seaBefore:"改善前の未解消",seaAfter:"改善後の未解消",seaLimit:"2026-11-25の独立した合成例です。このPDF業務や上のCAVの後続実験ではありません。ライブ監視、実行許可、安全性スコアではありません。",verifyTitle:"原典照合｜公開証拠を自分で確かめる",verifyIntro:"公開ファイルを取得して選択すると、この版の固定SHA-256と照合できます。取得はリンクを自分で開いた場合のみです。",sourceLabel:"照合する原典",getSource:"公開ファイルを取得",fileLabel:"取得したローカルファイルを選ぶ",cliIntro:"3つのCAVファイルを同じフォルダーに保存し、公開検証器を実行:",verifyLimit:"SHA-256一致はバイト一致のみ。公開検証器はC³提供コードです。記録間の対応確認であり、元ランタイム再実行・署名・独立監査ではありません。"},
- en:{replayTitle:"Replay the saved result with the exact source",replayIntro:"Use Git and Python 3.12. The clone --config options persist line-ending settings in the new local repository for later checkouts. Keep those settings. Rename the saved JSON to my-result.json, put it in the downloaded control-condition-test-cases folder, then run the final command.",replayLink:"Exact replay source (fixed commit)",replayAvailability:"Release candidate. If the fixed commit is unavailable, publication is pending. Do not substitute another commit.",replayResult:"SAME_SOURCE_REPLAY_MATCH means the fixed record matches same-source recomputation. A mismatch is not a match. This is not product execution or an independent audit.",replayRights:"For reading and evaluation only. No general redistribution, integration, commercial or derivative use or patent license is granted.",candidate:"Publication candidate, not approved. This experience uses already public material only.",recordTitle:"Published record | Before and after",recordIntro:"Imagine checking approval before handing off a sales document. This is a separate published development record of a missing-approval case.",before:"Before remediation",after:"After remediation",recordLimit:"One fixed approval-empty witness. Trial permit only, not actual delivery. The six cases below use a separate synthetic implementation and are not this runtime.",original:"Original public verification record",tryNext:"Next, choose a condition and make a prediction in the separate synthetic exercise.",seaTitle:"Separate example | Record the state after remediation",seaIntro:"A separate published Sea Chart replay of five synthetic cases. Distinguish unresolved cases from historical holds.",seaBefore:"Unresolved before",seaAfter:"Unresolved after",seaLimit:"A separate synthetic example recorded on 2026-11-25. Not a continuation of this document or the CAV record. No live monitoring, permit or safety score.",verifyTitle:"Source check | Check the public evidence yourself",verifyIntro:"Select a downloaded public file to compare its exact bytes with the pinned SHA-256. Only clicking a source link retrieves external data.",sourceLabel:"Source to check",getSource:"Get the public source file",fileLabel:"Select the downloaded local file",cliIntro:"Save the three CAV files in one folder and run the published verifier:",verifyLimit:"SHA-256 checks byte identity only. The verifier is C3-provided code that checks record correspondence, not runtime re-execution, a signature or independent audit."}};
+ ja:{replayTitle:"保存結果を同じ版で再計算",replayIntro:"Git と Python 3.12 を用意します。clone の --config は取得先のリポジトリに改行設定を保存します。後続のcheckoutでも同じバイトを保つため、設定を維持してください。保存したJSONを my-result.json に名前変更し、取得した control-condition-test-cases フォルダーに置いて最後のコマンドを実行してください。",replayLink:"同一版の再計算ソース（固定コミット）",replayAvailability:"公開候補です。固定コミットにアクセスできない場合は公開待ちです。別のコミットで代用しないでください。",replayResult:"SAME_SOURCE_REPLAY_MATCH は同じソースからの固定記録の再計算一致です。不一致は一致として扱いません。製品の実行や独立監査ではありません。",replayRights:"閲覧・評価用。一般的な再配布、組込み、商用・派生利用、特許ライセンスは許諾していません。",candidate:"公開候補・未承認。以下は既公開資料のみを用いた体験設計です。",recordTitle:"公開記録｜修正前後の比較",recordIntro:"体験した合成実験とは別に、承認欠落を調べた実際の公開開発記録も確認できます。",before:"修正前",after:"修正後",recordLimit:"固定された approval-empty 1ケースの記録です。試験上のPermitであり実納品ではありません。先ほどの6ケースとは別の実装・試験です。",original:"公開検証記録の原典",tryNext:"この記録は合成実験とは別個の記録です。両者を一つの実行結果として扱いません。",seaTitle:"別の改善例｜改善した後の状態も記録する",seaIntro:"別の公開済みSea Chartの固定合成5ケース。未解消の件数と、過去に保留された件数を区別します。",seaBefore:"改善前の未解消",seaAfter:"改善後の未解消",seaLimit:"2026-11-25の独立した合成例です。このPDF業務や上のCAVの後続実験ではありません。ライブ監視、実行許可、安全性スコアではありません。",verifyTitle:"原典照合｜公開証拠を自分で確かめる",verifyIntro:"公開ファイルを取得して選択すると、この版の固定SHA-256と照合できます。取得はリンクを自分で開いた場合のみです。",sourceLabel:"照合する原典",getSource:"公開ファイルを取得",fileLabel:"取得したローカルファイルを選ぶ",cliIntro:"3つのCAVファイルを同じフォルダーに保存し、公開検証器を実行:",verifyLimit:"SHA-256一致はバイト一致のみ。公開検証器はC³提供コードです。記録間の対応確認であり、元ランタイム再実行・署名・独立監査ではありません。"},
+ en:{replayTitle:"Replay the saved result with the exact source",replayIntro:"Use Git and Python 3.12. The clone --config options persist line-ending settings in the new local repository for later checkouts. Keep those settings. Rename the saved JSON to my-result.json, put it in the downloaded control-condition-test-cases folder, then run the final command.",replayLink:"Exact replay source (fixed commit)",replayAvailability:"Release candidate. If the fixed commit is unavailable, publication is pending. Do not substitute another commit.",replayResult:"SAME_SOURCE_REPLAY_MATCH means the fixed record matches same-source recomputation. A mismatch is not a match. This is not product execution or an independent audit.",replayRights:"For reading and evaluation only. No general redistribution, integration, commercial or derivative use or patent license is granted.",candidate:"Publication candidate, not approved. This experience uses already public material only.",recordTitle:"Published record | Before and after",recordIntro:"Explore a separate published development record of a missing-approval case after the synthetic exercise.",before:"Before remediation",after:"After remediation",recordLimit:"One fixed approval-empty witness. Trial permit only, not actual delivery. The six cases above use a separate synthetic implementation and are not this runtime.",original:"Original public verification record",tryNext:"This record is distinct from the exercise. Do not combine them into one execution result.",seaTitle:"Separate example | Record the state after remediation",seaIntro:"A separate published Sea Chart replay of five synthetic cases. Distinguish unresolved cases from historical holds.",seaBefore:"Unresolved before",seaAfter:"Unresolved after",seaLimit:"A separate synthetic example recorded on 2026-11-25. Not a continuation of this document or the CAV record. No live monitoring, permit or safety score.",verifyTitle:"Source check | Check the public evidence yourself",verifyIntro:"Select a downloaded public file to compare its exact bytes with the pinned SHA-256. Only clicking a source link retrieves external data.",sourceLabel:"Source to check",getSource:"Get the public source file",fileLabel:"Select the downloaded local file",cliIntro:"Save the three CAV files in one folder and run the published verifier:",verifyLimit:"SHA-256 checks byte identity only. The verifier is C3-provided code that checks record correspondence, not runtime re-execution, a signature or independent audit."}};
  let state="idle",revision=0;
  const jp=()=>document.documentElement.lang==="ja";
  function w(j,e){return jp()?j:e;}

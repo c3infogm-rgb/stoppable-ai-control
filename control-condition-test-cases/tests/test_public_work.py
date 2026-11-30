@@ -44,6 +44,21 @@ class Tests(unittest.TestCase):
         self.assertIn('No general redistribution',html)
         self.assertIn('固定コミットにアクセスできない場合は公開待ちです。',html)
 
+    def test_first_use_view_keeps_fixed_records_and_boundary(self):
+        html = OUTPUT.read_bytes()
+        pattern = rb'<script id="records" type="application/json">(.*?)</script>'
+        self.assertEqual(re.search(pattern, html, re.S).group(1),
+                         re.search(pattern, E1.read_bytes(), re.S).group(1))
+        self.assertLess(html.index(b'id="challenge"'), html.index(b'id="save"'))
+        self.assertLess(html.index(b'id="save"'), html.index(b'aria-label="Recorded evidence"'))
+        self.assertIn(b'get("lang")==="en"?"en":"ja"', html)
+        self.assertIn(b'addOption($("prediction"),p,verdictLabel(p))', html)
+        self.assertIn(b'id="saveStatus" role="status"', html)
+        for key in (b'PRESERVED', b'COUNTEREXAMPLE_OBSERVED', b'UNDEFINED'):
+            self.assertIn(key + b':"', html)
+        self.assertIn("ブラウザーでは判定を実行しません", html.decode())
+        self.assertIn("does not run the gate in the browser", html.decode())
+
     def test_mutations(self):
         p=json.loads(DATA.read_bytes())
         mutations=[
