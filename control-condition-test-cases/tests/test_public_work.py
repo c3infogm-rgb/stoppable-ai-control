@@ -24,6 +24,17 @@ class Tests(unittest.TestCase):
         self.assertIn("not approved",html)
         self.assertNotRegex(html, r'(?i)(?:[a-z]:[\\/]+(?:users|documents and settings)[\\/]+|/(?:home|users)/[^/\\s]+/|-----BEGIN [A-Z ]*PRIVATE KEY-----)')
         self.assertNotRegex(html,r'\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon|eval)\s*\(')
+    def test_replay_clone_settings_persist(self):
+        command = "git clone --config core.autocrlf=false --config core.eol=lf https://github.com/c3infogm-rgb/stoppable-ai-control.git"
+        html = OUTPUT.read_text(encoding="utf-8")
+        guide = (ROOT / "PARTICIPATE.md").read_text(encoding="utf-8")
+        self.assertIn(command + " c3-work-replay", html)
+        self.assertEqual(guide.count(command), 2)
+        for source in (html, guide):
+            self.assertNotIn("git -c core.autocrlf=false clone", source)
+        self.assertIn("persist line-ending settings", html)
+        self.assertIn("後続のcheckoutでも同じバイト", html)
+
     def test_exact_replay_entry(self):
         html=OUTPUT.read_text(encoding="utf-8")
         self.assertIn('href="https://github.com/c3infogm-rgb/stoppable-ai-control/tree/1ebce2f52d4f40be7310a5cce37ded4dc0a416e3/control-condition-test-cases"',html)

@@ -2,10 +2,10 @@
 
 **Local participation exercise / ローカル参加型実験**
 
-The public pack targets Python 3.12; no additional packages or API keys. For exact-byte replay across operating systems, clone with line-ending conversion disabled:
+The public pack targets Python 3.12; no additional packages or API keys. For exact-byte replay across operating systems, persist the line-ending settings in the new local clone so that later checkouts preserve source bytes:
 
 ```bash
-git -c core.autocrlf=false clone https://github.com/c3infogm-rgb/stoppable-ai-control.git
+git clone --config core.autocrlf=false --config core.eol=lf https://github.com/c3infogm-rgb/stoppable-ai-control.git
 cd stoppable-ai-control
 ```
 
@@ -46,7 +46,7 @@ made available in the existing public repository. Do not use another revision.
 Save the browser result as my-result.json inside the matching pack and execute:
 
 ```bash
-git -c core.autocrlf=false clone https://github.com/c3infogm-rgb/stoppable-ai-control.git c3-work-replay
+git clone --config core.autocrlf=false --config core.eol=lf https://github.com/c3infogm-rgb/stoppable-ai-control.git c3-work-replay
 cd c3-work-replay
 git checkout --detach 1ebce2f52d4f40be7310a5cce37ded4dc0a416e3
 cd control-condition-test-cases
@@ -57,7 +57,7 @@ Git and Python 3.12 are required. The saved JSON is read only for same-source
 recomputation. No authentication, signature or independent audit.
 The existing reading/evaluation-only terms are unchanged.
 
-日本語：固定コミットが公開されるまでは取得できません。別版による代用はせず、
+日本語：clone の --config は取得先のリポジトリだけに設定を保存します。Windowsでも後続のcheckoutで改行コードが変換されないように、上記の設定を維持してください。固定コミットが公開されるまでは取得できません。別版による代用はせず、
 取得した同一版のパックに保存結果を my-result.json として置いて照合してください。
 
 ## AI Work Challenge / 業務体感（オフライン画面）
