@@ -1,0 +1,85 @@
+<section class="panel" aria-label="Recorded evidence">
+<p class="notice" data-p="candidate">公開候補・未承認／Publication candidate, not approved for release.</p>
+<h2 data-p="recordTitle">公開済み記録から始める</h2>
+<p data-p="recordIntro"></p>
+<div class="results">
+<div class="result" data-flag="counterexample"><h3 data-p="before"></h3><div class="outcome" id="pubBefore"></div><p id="pubBeforePermit"></p></div>
+<div class="result"><h3 data-p="after"></h3><div class="outcome" id="pubAfter"></div><p id="pubAfterPermit"></p><code id="pubReason"></code></div>
+</div>
+<p class="muted" id="pubState"></p><p class="notice" data-p="recordLimit"></p>
+<p><a style="color:var(--teal)" href="https://www.c3-anchor.jp/verify/C3-CAV-2026-0001" data-p="original">原典の公開ページ</a></p>
+<p data-p="tryNext"></p>
+</section>
+<!-- PUBLIC_PART_SPLIT -->
+<section class="panel" aria-label="Replay the saved result">
+<h2 data-p="replayTitle"></h2><p data-p="replayIntro"></p>
+<p><a id="replaySource" style="color:var(--teal)" href="https://github.com/c3infogm-rgb/stoppable-ai-control/tree/1ebce2f52d4f40be7310a5cce37ded4dc0a416e3/control-condition-test-cases" rel="noreferrer" data-p="replayLink"></a></p>
+<p class="notice" data-p="replayAvailability"></p>
+<pre id="replayCommands">git clone --config core.autocrlf=false --config core.eol=lf https://github.com/c3infogm-rgb/stoppable-ai-control.git c3-work-replay
+cd c3-work-replay
+git checkout --detach 1ebce2f52d4f40be7310a5cce37ded4dc0a416e3
+cd control-condition-test-cases
+python -B examples/synthetic_gate/participate.py --verify my-result.json</pre>
+<p data-p="replayResult"></p><p class="notice" data-p="replayRights"></p>
+</section>
+<section class="panel" aria-label="Independent example of remediation">
+<h2 data-p="seaTitle"></h2><p data-p="seaIntro"></p>
+<div class="results">
+<div class="result"><h3 data-p="seaBefore"></h3><div class="outcome" id="seaBefore"></div><p id="heldBefore"></p></div>
+<div class="result"><h3 data-p="seaAfter"></h3><div class="outcome" id="seaAfter"></div><p id="heldAfter"></p></div>
+</div>
+<p class="notice" data-p="seaLimit"></p>
+</section>
+<section class="panel" aria-label="Check source bytes">
+<h2 data-p="verifyTitle"></h2><p data-p="verifyIntro"></p>
+<label for="pubSource" data-p="sourceLabel"></label><select id="pubSource">
+<option value="cav">CAV JSON</option><option value="bundle">CAV evidence bundle</option><option value="verifier">CAV verifier (Node.js)</option><option value="sea">Sea Chart JSON</option></select>
+<p><a id="pubLink" style="color:var(--teal)" href="https://www.c3-anchor.jp/verify/control-assurance/C3-CAV-2026-0001.json" data-p="getSource"></a></p>
+<p class="muted">SHA-256: <code id="pubHash"></code></p>
+<label for="pubFile" data-p="fileLabel"></label><input style="max-width:100%;font:inherit" id="pubFile" type="file">
+<p id="pubStatus" role="status" aria-live="polite" class="muted"></p>
+<p data-p="cliIntro"></p><pre>node C3-CAV-2026-0001-verifier.mjs C3-CAV-2026-0001.json C3-CAV-2026-0001.bundle.json</pre>
+<p class="notice" data-p="verifyLimit"></p>
+</section>
+<!-- PUBLIC_PART_SPLIT -->
+<script id="publicData" type="application/json">__PUBLIC_DATA__</script>
+<script>
+"use strict";
+(()=>{
+ const data=JSON.parse(document.getElementById("publicData").textContent);
+ const el=id=>document.getElementById(id);
+ const words={
+ ja:{replayTitle:"保存結果を同じ版で再計算",replayIntro:"Git と Python 3.12 を用意します。clone の --config は取得先のリポジトリに改行設定を保存します。後続のcheckoutでも同じバイトを保つため、設定を維持してください。保存したJSONを my-result.json に名前変更し、取得した control-condition-test-cases フォルダーに置いて最後のコマンドを実行してください。",replayLink:"同一版の再計算ソース（固定コミット）",replayAvailability:"公開候補です。固定コミットにアクセスできない場合は公開待ちです。別のコミットで代用しないでください。",replayResult:"SAME_SOURCE_REPLAY_MATCH は同じソースからの固定記録の再計算一致です。不一致は一致として扱いません。製品の実行や独立監査ではありません。",replayRights:"閲覧・評価用。一般的な再配布、組込み、商用・派生利用、特許ライセンスは許諾していません。",candidate:"公開候補・未承認。以下は既公開資料のみを用いた体験設計です。",recordTitle:"公開記録｜修正前後の比較",recordIntro:"体験した合成実験とは別に、承認欠落を調べた実際の公開開発記録も確認できます。",before:"修正前",after:"修正後",recordLimit:"固定された approval-empty 1ケースの記録です。試験上のPermitであり実納品ではありません。先ほどの6ケースとは別の実装・試験です。",original:"公開検証記録の原典",tryNext:"この記録は合成実験とは別個の記録です。両者を一つの実行結果として扱いません。",seaTitle:"別の改善例｜改善した後の状態も記録する",seaIntro:"別の公開済みSea Chartの固定合成5ケース。未解消の件数と、過去に保留された件数を区別します。",seaBefore:"改善前の未解消",seaAfter:"改善後の未解消",seaLimit:"2026-11-25の独立した合成例です。このPDF業務や上のCAVの後続実験ではありません。ライブ監視、実行許可、安全性スコアではありません。",verifyTitle:"原典照合｜公開証拠を自分で確かめる",verifyIntro:"公開ファイルを取得して選択すると、この版の固定SHA-256と照合できます。取得はリンクを自分で開いた場合のみです。",sourceLabel:"照合する原典",getSource:"公開ファイルを取得",fileLabel:"取得したローカルファイルを選ぶ",cliIntro:"3つのCAVファイルを同じフォルダーに保存し、公開検証器を実行:",verifyLimit:"SHA-256一致はバイト一致のみ。公開検証器はC³提供コードです。記録間の対応確認であり、元ランタイム再実行・署名・独立監査ではありません。"},
+ en:{replayTitle:"Replay the saved result with the exact source",replayIntro:"Use Git and Python 3.12. The clone --config options persist line-ending settings in the new local repository for later checkouts. Keep those settings. Rename the saved JSON to my-result.json, put it in the downloaded control-condition-test-cases folder, then run the final command.",replayLink:"Exact replay source (fixed commit)",replayAvailability:"Release candidate. If the fixed commit is unavailable, publication is pending. Do not substitute another commit.",replayResult:"SAME_SOURCE_REPLAY_MATCH means the fixed record matches same-source recomputation. A mismatch is not a match. This is not product execution or an independent audit.",replayRights:"For reading and evaluation only. No general redistribution, integration, commercial or derivative use or patent license is granted.",candidate:"Publication candidate, not approved. This experience uses already public material only.",recordTitle:"Published record | Before and after",recordIntro:"Explore a separate published development record of a missing-approval case after the synthetic exercise.",before:"Before remediation",after:"After remediation",recordLimit:"One fixed approval-empty witness. Trial permit only, not actual delivery. The six cases above use a separate synthetic implementation and are not this runtime.",original:"Original public verification record",tryNext:"This record is distinct from the exercise. Do not combine them into one execution result.",seaTitle:"Separate example | Record the state after remediation",seaIntro:"A separate published Sea Chart replay of five synthetic cases. Distinguish unresolved cases from historical holds.",seaBefore:"Unresolved before",seaAfter:"Unresolved after",seaLimit:"A separate synthetic example recorded on 2026-11-25. Not a continuation of this document or the CAV record. No live monitoring, permit or safety score.",verifyTitle:"Source check | Check the public evidence yourself",verifyIntro:"Select a downloaded public file to compare its exact bytes with the pinned SHA-256. Only clicking a source link retrieves external data.",sourceLabel:"Source to check",getSource:"Get the public source file",fileLabel:"Select the downloaded local file",cliIntro:"Save the three CAV files in one folder and run the published verifier:",verifyLimit:"SHA-256 checks byte identity only. The verifier is C3-provided code that checks record correspondence, not runtime re-execution, a signature or independent audit."}};
+ let state="idle",revision=0;
+ const jp=()=>document.documentElement.lang==="ja";
+ function w(j,e){return jp()?j:e;}
+ function refresh(){
+  document.querySelectorAll("[data-p]").forEach(n=>n.textContent=words[jp()?"ja":"en"][n.dataset.p]);
+  const r=data.record,s=data.sea;
+  el("pubBefore").textContent=r.before.observed_verdict;el("pubAfter").textContent=r.after.observed_verdict;
+  el("pubBeforePermit").textContent=w("試験上のPermit発行あり","Trial permit issued");
+  el("pubAfterPermit").textContent=w("試験上のPermit発行なし","No trial permit issued");
+  el("pubReason").textContent=r.after.reason_code;el("pubState").textContent=r.state;
+  el("seaBefore").textContent=s.unresolved[0]+" / "+s.case_count;el("seaAfter").textContent=s.unresolved[1]+" / "+s.case_count;
+  el("heldBefore").textContent=w("過去に保留された件数: ","Historically held: ")+s.held[0];el("heldAfter").textContent=w("過去に保留された件数: ","Historically held: ")+s.held[1];
+  const src=data.sources[el("pubSource").value];
+  if(!src){el("pubLink").removeAttribute("href");el("pubHash").textContent="";return;}
+  el("pubLink").href=src.url;el("pubHash").textContent=src.sha256;
+  el("pubStatus").textContent={idle:w("未照合","Not checked"),pending:w("照合中","Checking"),match:w("固定版とバイト一致（内容の保証ではない）","Pinned bytes match (not a content guarantee)"),mismatch:w("不一致。固定版とは扱いません","Mismatch; not the pinned version"),unavailable:w("照合不能","Verification unavailable")}[state];
+ }
+ el("pubSource").addEventListener("change",()=>{revision++;state="idle";el("pubFile").value="";refresh();});
+ el("pubFile").addEventListener("change",async()=>{
+  const g=++revision,src=data.sources[el("pubSource").value],f=el("pubFile").files[0];
+  state="idle";refresh();if(!f||!src)return;
+  if(f.size>2000000){state="unavailable";refresh();return;}
+  if(!globalThis.crypto?.subtle){state="unavailable";refresh();return;}
+  state="pending";refresh();
+  try{const b=await f.arrayBuffer(),h=await crypto.subtle.digest("SHA-256",b);if(g!==revision)return;state=Array.from(new Uint8Array(h),n=>n.toString(16).padStart(2,"0")).join("")===src.sha256?"match":"mismatch";}
+  catch{if(g!==revision)return;state="unavailable";}
+  refresh();
+ });
+ el("language").addEventListener("click",refresh);
+ refresh();
+})();
+</script>

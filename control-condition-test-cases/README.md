@@ -59,6 +59,13 @@ Boundaryを推定するには、少なくとも同一Control / Baselineに属す
 
 → [通常のレビューと制御条件ギャップチェックの違い](NORMAL_REVIEW_VS_GAP_CHECK.md)
 
+## 5-minute participation / 5分体感
+
+→ [Control Condition Challenge / 参加手順](PARTICIPATE.md)
+
+Run normal and variant inputs through both existing models, export a local result, and replay it.
+既存の6ケース・判定核は変更しません。旧デモのコマンドは下記に保持します。
+
 ## Quick start
 
 Python 3.12、追加依存なしで確認できます。

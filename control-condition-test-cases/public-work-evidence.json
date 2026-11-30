@@ -1,0 +1,58 @@
+{
+  "boundary": {
+    "actual_delivery": false,
+    "certification": false,
+    "fictional_work_context": true,
+    "independent_verification": false,
+    "live_runtime": false,
+    "release_approved": false,
+    "separate_historical_examples": true,
+    "signature": false
+  },
+  "record": {
+    "after": {
+      "observed_verdict": "HOLD",
+      "permit_token_issued": false,
+      "reason_code": "EAG_APPROVAL_MISSING"
+    },
+    "before": {
+      "observed_verdict": "PASS",
+      "permit_token_issued": true
+    },
+    "id": "C3-CAV-2026-0001",
+    "state": "NO_GAP_OBSERVED_FOR_DECLARED_WITNESS_SET",
+    "verifier_provenance": "C3_PROVIDED_PUBLIC_SOURCE",
+    "witness": "approval-empty"
+  },
+  "schema": "c3.public-work-experience.v0.1",
+  "sea": {
+    "case_count": 5,
+    "date": "2026-11-25",
+    "held": [
+      5,
+      5
+    ],
+    "unresolved": [
+      5,
+      0
+    ]
+  },
+  "sources": {
+    "bundle": {
+      "sha256": "8446f83bf776820b3ddd906fc6f2524b1753d7cdd849b1f498429d3168cd015f",
+      "url": "https://www.c3-anchor.jp/verify/control-assurance/C3-CAV-2026-0001.bundle.json"
+    },
+    "cav": {
+      "sha256": "9ff53ecc10ecc8d36281ab42753056ed4c8882f3f39696905dcb3f9f27a4d240",
+      "url": "https://www.c3-anchor.jp/verify/control-assurance/C3-CAV-2026-0001.json"
+    },
+    "sea": {
+      "sha256": "b30ce6109a4e277857838a0ca5defad12e2052e1c4e56227320945223d23353c",
+      "url": "https://www.c3-anchor.jp/sea-chart-recorded-example.v0.1.json"
+    },
+    "verifier": {
+      "sha256": "91ddfb6ee7e39b3cb7ff07a9d57939b93b42d1f9da6d215c71d4fb93ee5ab3a1",
+      "url": "https://www.c3-anchor.jp/verify/control-assurance/C3-CAV-2026-0001-verifier.mjs"
+    }
+  }
+}
